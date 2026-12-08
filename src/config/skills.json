@@ -2,39 +2,49 @@
   {
     "category": "Frontend",
     "items": [
-      "React",
       "Next.js",
+      "React.js",
+      "Vue.js",
       "TypeScript",
-      "HTML/CSS",
-      "Framer Motion"
+      "React Query",
+      "Micro Frontends",
+      "Framer Motion",
+      "HTML/CSS"
     ]
   },
   {
-    "category": "Backend",
+    "category": "Backend & AI",
     "items": [
-      "Node.js",
       "Python",
       "FastAPI",
-      "Flask"
+      "Node.js",
+      "Flask",
+      "REST APIs",
+      "RAG & Multimodal AI"
     ]
   },
   {
-    "category": "Database",
+    "category": "Databases & Search",
     "items": [
+      "MySQL",
+      "DynamoDB",
+      "Elasticsearch",
       "PostgreSQL",
-      "MongoDB",
-      "Firebase",
-      "MySQL"
+      "Qdrant",
+      "MongoDB"
     ]
   },
   {
-    "category": "DevOps & Tools",
+    "category": "Cloud, Auth & QA",
     "items": [
+      "AWS Lambda & S3",
+      "Kubernetes",
+      "ArgoCD",
       "Docker",
-      "Git",
-      "AWS",
-      "CI/CD",
-      "Vercel"
+      "Microsoft SSO & RBAC",
+      "Jest",
+      "React Testing Library",
+      "Cypress"
     ]
   }
 ]

@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { personalConfig } from "@/config/config";
+import MotionProvider from "@/components/animations/MotionProvider";
+import ScrollProgress from "@/components/animations/ScrollProgress";
+import AmbientBackground from "@/components/animations/AmbientBackground";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,21 +13,31 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+});
+
 export const metadata: Metadata = {
-  title: `${personalConfig.name} — Portfolio`,
-  description: `${personalConfig.tagline}. ${personalConfig.bio.slice(0, 120)}...`,
+  title: `${personalConfig.name} | Portfolio`,
+  description: `${personalConfig.tagline}. ${personalConfig.bio.slice(0, 140)}...`,
   keywords: [
     "portfolio",
-    "developer",
+    "software engineer",
     "full-stack",
     personalConfig.name,
-    "web development",
+    "Python",
+    "FastAPI",
     "React",
     "Next.js",
+    "Vue.js",
+    "TypeScript",
+    "AWS",
   ],
   authors: [{ name: personalConfig.name }],
   openGraph: {
-    title: `${personalConfig.name} — Portfolio`,
+    title: `${personalConfig.name} | Portfolio`,
     description: personalConfig.tagline,
     type: "website",
   },
@@ -35,9 +49,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html
+      lang="en"
+      data-theme="night"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
-        {children}
+        <ThemeProvider>
+          <MotionProvider>
+            <ScrollProgress />
+            <AmbientBackground />
+            {children}
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
