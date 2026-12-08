@@ -4,10 +4,18 @@ export interface SocialLink {
   icon: string;
 }
 
+export interface StatItem {
+  value: string;
+  label: string;
+}
+
 export interface PersonalConfig {
   name: string;
   tagline: string;
+  roles?: string[];
+  availability?: string;
   bio: string;
+  stats?: StatItem[];
   email: string;
   phone: string;
   location: string;
@@ -25,10 +33,21 @@ export interface Project {
   repoUrl: string;
 }
 
+export interface ExperienceProject {
+  name: string;
+  tag?: string;
+  highlights: string[];
+}
+
 export interface Experience {
   company: string;
   role: string;
   period: string;
+  category?: string;
+  domain?: string;
+  summary?: string;
+  techStack?: string[];
+  projects?: ExperienceProject[];
   highlights: string[];
 }
 

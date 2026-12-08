@@ -2,7 +2,7 @@
   {
     "id": "project-1",
     "title": "AI Resume Builder",
-    "description": "A smart, AI-powered resume builder that generates Dynamic Resume Templates by simply typing a style name like 'Professional', 'Casual', or 'Creative'. Features a built-in ATS Score Checker (with and without a Job Description) to help resumes pass applicant tracking systems. The Suggested Jobs feature searches across multiple job portals — Google Jobs, Naukri, Indeed, and more — to find best-fit roles and ranks them by match strength (Strong Match, Good Match, etc.). Also includes an AI Cover Letter Generator that auto-creates a personalized cover letter based on the Company Name, Role, and Job Description you provide.",
+    "description": "An AI resume builder that creates custom resume templates when you type a style like 'Professional', 'Casual', or 'Creative'. It includes a built-in ATS score checker (with or without a job description) to help resumes pass applicant tracking systems. A job search feature pulls listings across Google Jobs, Naukri, and Indeed and ranks them by how well they match your profile. It also generates tailored cover letters from a company name, role, and job description.",
     "techStack": [
       "React",
       "TypeScript",
@@ -17,8 +17,8 @@
   },
   {
     "id": "project-2",
-    "title": "FilmSense – A Movie Discovery Platform",
-    "description": "FilmSense is a full stack movie discovery app that lets users search by Genre, Character, and Theme instead of just a title, using semantic search over a Qdrant vector database and Sentence Transformers embeddings. It includes a Movie Details page that pulls together overview, cast, ratings, and trailer data automatically, along with a live dashboard monitoring system resources. Built with FastAPI on the backend and React with TypeScript on the frontend, with fuzzy matching and guardrails to keep results accurate even with typos or vague input.",
+    "title": "FilmSense: A Movie Discovery Platform",
+    "description": "FilmSense is a full-stack movie discovery app that lets you search by genre, character, and theme instead of just a title. It runs semantic search over a Qdrant vector database using Sentence Transformers embeddings, with fuzzy matching and guardrails so results stay accurate even with typos or vague queries. Each movie page pulls together overviews, cast, ratings, and trailers automatically, paired with a live dashboard monitoring system resources. Built with FastAPI on the backend and React with TypeScript on the frontend.",
     "techStack": [
       "React",
       "TypeScript",
@@ -33,8 +33,8 @@
   },
   {
     "id": "project-3",
-    "title": "KeyCloak - Authenitcation and Authorization Tool",
-    "description": "A proof-of-concept demonstrating a complete authentication and authorization workflow using Keycloak as the Identity and Access Management (IAM) server, FastAPI as the backend with protected routes, and Vue 3 (Vite) as the frontend integrated with the Keycloak JS adapter. Implements OAuth2.0 and OpenID Connect (OIDC) login flow, role-based access control (RBAC), and secure JWT-based API calls from the frontend to the backend. The FastAPI backend validates tokens by verifying the signature against Keycloak's public keys, checking issuer, audience, and user roles before granting access. All three services — Keycloak, FastAPI, and Vue 3 — run in isolated Docker containers via Docker Compose, making the entire stack easy to spin up locally and ready to extend into microservices or enterprise SSO integrations.",
+    "title": "Keycloak Authentication and Authorization Tool",
+    "description": "A working setup for authentication and authorization using Keycloak as the identity server, FastAPI for protected backend routes, and Vue 3 (Vite) with the Keycloak JS adapter on the frontend. It handles OAuth 2.0 and OpenID Connect (OIDC) login, role-based access control, and JWT-secured API calls. FastAPI verifies token signatures against Keycloak's public keys and checks the issuer, audience, and user roles before granting access. All three services (Keycloak, FastAPI, and Vue 3) run in Docker containers via Docker Compose for easy local setup.",
     "techStack": [
       "Vue.js",
       "FastAPI",

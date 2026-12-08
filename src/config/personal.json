@@ -1,7 +1,28 @@
 {
   "name": "Inguva SatyaVenkata Sai Kumar",
-  "tagline": "Software Engineer & Full-Stack Developer",
-  "bio": "I am a Software Engineer with 2+ years of experience building AI-integrated web applications using Python, FastAPI, React.js, and Vue.js at NStarX. I architected GenAI Lab, a Micro Frontend platform, where multiple AI services including RAG, Multimodal, and Report Generator run independently with role-based access control and ArgoCD deployment. I also built real-time pod and cluster monitoring dashboards in Vue.js for the Digital Human project, shipped 20+ FastAPI REST APIs with response times under 200ms, and worked with AWS services across projects. Outside of work, I independently built FilmSense, an AI movie assistant using a hybrid RAG pipeline and Qdrant vector database, which reflects my passion for building GenAI systems beyond my day job. I am currently looking for Full Stack Python Developer roles where I can keep building real, scalable, production-grade systems.",
+  "tagline": "Full-Stack Software Engineer",
+  "roles": [
+    "Full-Stack Software Engineer",
+    "Next.js & TypeScript Developer",
+    "Python & FastAPI Developer",
+    "GenAI & Cloud Systems"
+  ],
+  "availability": "Full-Stack Software Engineer · Python, Next.js, Vue & AWS",
+  "bio": "I build and maintain full-stack web applications using Python, FastAPI, React.js, Next.js, Vue.js, and TypeScript, taking features from API design through frontend integration and production deployment. Right now, I work on a multi-tenant healthcare advertising platform in Next.js backed by MySQL, DynamoDB, Elasticsearch, AWS Lambda, and S3. Earlier, I worked on an enterprise GenAI Micro Frontend control plane and built real-time Vue.js dashboards for an NVIDIA ACE and Unreal Engine 5 avatar system.",
+  "stats": [
+    {
+      "value": "3+",
+      "label": "Years Experience"
+    },
+    {
+      "value": "20+",
+      "label": "APIs & Services"
+    },
+    {
+      "value": "3",
+      "label": "Enterprise Platforms"
+    }
+  ],
   "email": "inguvasaikumar@gmail.com",
   "phone": "+91 9348455589",
   "location": "Hyderabad, India",
@@ -22,5 +43,5 @@
       "icon": "RiTwitterXLine"
     }
   ],
-  "resumeFile": "/Saikumar@FSD.pdf"
+  "resumeFile": "/FullStack_SaiKumar_Resume.pdf"
 }

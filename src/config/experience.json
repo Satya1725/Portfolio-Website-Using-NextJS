@@ -2,13 +2,60 @@
   {
     "company": "NStarX",
     "role": "Software Engineer",
-    "period": "June 2024 - Present",
+    "period": "2024 to Present",
+    "domain": "Full-Stack · Python · Next.js · Vue.js · AWS",
+    "summary": "I build and maintain full-stack web applications using Python, FastAPI, React.js, Next.js, Vue.js, and TypeScript, working on features from API design through frontend integration and production deployment.",
+    "projects": [
+      {
+        "name": "Multi-Tenant Healthcare Advertising Platform",
+        "tag": "Healthcare Ad-Tech",
+        "highlights": [
+          "Build and maintain campaign management, ad tag publishing, partner traffic allocation, keyword targeting with AI suggestions, and analytics dashboards in Next.js.",
+          "Manage frontend data fetching and state with React Query and TypeScript.",
+          "Work with MySQL, DynamoDB, Elasticsearch, AWS Lambda, and S3 for backend workflows and storage.",
+          "Secure the platform with Microsoft single sign-on (SSO) and role-based access control."
+        ]
+      },
+      {
+        "name": "GenAI Micro Frontend Control Plane (US Enterprise Client)",
+        "tag": "GenAI & Micro Frontends",
+        "highlights": [
+          "Built GenAI capabilities using Retrieval-Augmented Generation (RAG) and multimodal AI inside a Micro Frontend control plane.",
+          "Connected Python and FastAPI backend services with React.js frontend modules from API design through integration.",
+          "Handled application deployments through ArgoCD."
+        ]
+      },
+      {
+        "name": "NVIDIA ACE & Unreal Engine 5 Avatar Dashboards",
+        "tag": "Real-Time & Kubernetes",
+        "highlights": [
+          "Built real-time Vue.js dashboards for an NVIDIA ACE and Unreal Engine 5 avatar system.",
+          "Showed Kubernetes pod and cluster logs alongside live CPU and GPU metrics."
+        ]
+      }
+    ],
     "highlights": [
-      "Built GenAI Lab, a micro frontend platform in React.js. Each AI service (RAG, multimodal AI, report generator) runs as its own frontend with its own Python backend, with role-based access and ArgoCD deployments.",
-      "Built real-time pod and cluster monitoring dashboards in Vue.js for the Digital Human project using polling and server-sent event streams, showing live metrics, resource usage, and logs across all running services.",
-      "Designed the Vue.js dashboard displaying pod and cluster metrics and resource usage across the platform, and also contributed to the UE5 avatar work supporting the voice-driven 3D character used throughout the entire project.",
-      "Designed and shipped 20+ REST APIs using FastAPI with response times under 200ms, and wrote unit and integration tests using pytest, unittest, and Jest to keep the codebase stable across releases.",
-      "Worked with AWS S3 for file storage, EC2 and Lambda for compute and event-based processing, and implemented role-based access control using Keycloak with OAuth 2.0 and OIDC across a FastAPI and React.js stack."
+      "Across these projects, I write tests with Jest, React Testing Library, and Cypress to keep releases stable and reliable."
+    ],
+    "techStack": [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "React.js",
+      "Vue.js",
+      "TypeScript",
+      "React Query",
+      "MySQL",
+      "DynamoDB",
+      "Elasticsearch",
+      "AWS Lambda",
+      "AWS S3",
+      "Kubernetes",
+      "ArgoCD",
+      "Microsoft SSO",
+      "Jest",
+      "React Testing Library",
+      "Cypress"
     ]
   }
 ]
