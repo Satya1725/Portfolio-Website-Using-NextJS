@@ -7,10 +7,83 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { FiDownload, FiBriefcase } from "react-icons/fi";
+import { FiDownload, FiBriefcase, FiChevronDown } from "react-icons/fi";
 import { experienceConfig, personalConfig } from "@/config/config";
+import type { ArchitectureLayer } from "@/config/types";
 import SectionHeading from "./SectionHeading";
 import FadeInUp from "./animations/FadeInUp";
+
+function ArchitectureFolder({
+  projectName,
+  layers,
+}: {
+  projectName: string;
+  layers: ArchitectureLayer[];
+}) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="arch-folder-wrap">
+      <button
+        type="button"
+        className={`arch-folder-trigger ${open ? "open" : ""}`}
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-label={`Toggle architecture stack for ${projectName}`}
+      >
+        <span className="arch-folder-3d" aria-hidden="true">
+          <span className="arch-folder-back" />
+          <span className="arch-folder-sheet sheet-1" />
+          <span className="arch-folder-sheet sheet-2" />
+          <span className="arch-folder-sheet sheet-3" />
+          <span className="arch-folder-front" />
+        </span>
+        <span className="arch-folder-label">
+          {open ? "Hide Stack Layers" : "Stack Layers"}
+        </span>
+        <FiChevronDown className="arch-folder-chevron" />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            className="arch-layers-grid"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="arch-layers-inner">
+              {layers.map((layer, idx) => (
+                <motion.div
+                  key={layer.label}
+                  className="arch-layer-card"
+                  initial={{ opacity: 0, rotateX: -14, y: 10 }}
+                  animate={{ opacity: 1, rotateX: 0, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{
+                    duration: 0.25,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <div className="arch-layer-title mono">{layer.label}</div>
+                  <div className="arch-layer-items">
+                    {layer.items.map((item) => (
+                      <span key={item} className="pill">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export default function Resume() {
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -155,6 +228,12 @@ export default function Resume() {
                                   <li key={i}>{item}</li>
                                 ))}
                               </ul>
+                              {project.layers && project.layers.length > 0 && (
+                                <ArchitectureFolder
+                                  projectName={project.name}
+                                  layers={project.layers}
+                                />
+                              )}
                             </motion.div>
                           ))}
                         </AnimatePresence>

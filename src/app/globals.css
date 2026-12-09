@@ -1402,6 +1402,320 @@ button {
   gap: var(--space-2);
 }
 
+/* ---------- 3D Skills View (Sphere & Tilted Cards) ---------- */
+.skills-3d-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skills-3d-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.skills-3d-hint {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.skills-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.skills-view-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+  z-index: 1;
+  transition: color var(--transition-fast);
+}
+
+.skills-view-btn.active,
+.skills-view-btn:hover {
+  color: var(--text-primary);
+}
+
+.skills-view-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-card-hover);
+  box-shadow: var(--shadow-sm);
+  z-index: -1;
+}
+
+.skills-sphere-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 44vw, 430px);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--pill-bg) 0%,
+    transparent 70%
+  );
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.skills-sphere-stage:active {
+  cursor: grabbing;
+}
+
+.skills-sphere-core-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 58%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--orb-1) 0%,
+    var(--orb-2) 45%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.skills-sphere-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed var(--border-card);
+  pointer-events: none;
+}
+
+.skill-sphere-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.42rem 0.78rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.skill-sphere-node:hover,
+.skill-sphere-node.selected {
+  border-color: var(--skill-accent, var(--accent-start));
+  box-shadow: 0 0 22px var(--pill-bg), var(--shadow-md);
+}
+
+.skill-sphere-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1rem;
+  color: var(--skill-accent, var(--text-accent));
+  flex-shrink: 0;
+}
+
+.skill-sphere-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 3D Tilted Glass Cards Grid (ReactBits style) */
+.skills-3d-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: var(--space-3);
+  max-height: 430px;
+  overflow-y: auto;
+  padding: 4px;
+  perspective: 900px;
+}
+
+.skill-3d-tile {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-card);
+  text-align: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform 160ms ease-out,
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.skill-3d-tile:hover,
+.skill-3d-tile.selected {
+  border-color: var(--skill-accent, var(--border-card-hover));
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+.skill-3d-tile-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    140px circle at var(--glare-x) var(--glare-y),
+    rgba(255, 255, 255, 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  pointer-events: none;
+}
+
+.skill-3d-tile:hover .skill-3d-tile-glare {
+  opacity: 1;
+}
+
+.skill-3d-tile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--skill-accent, var(--text-accent));
+  font-size: 1.25rem;
+  transform: translateZ(18px);
+  box-shadow: var(--shadow-sm);
+}
+
+.skill-3d-tile-name {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+  transform: translateZ(12px);
+}
+
+.skill-3d-tile-cat {
+  font-size: 0.66rem;
+  color: var(--text-tertiary);
+  line-height: 1.2;
+}
+
+.skills-inspector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.skills-inspector-icon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.skills-inspector-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.skills-inspector-text strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.skills-inspector-text span {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.skills-inspector-clear {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-accent);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+}
+
+.skills-inspector-clear:hover {
+  background: var(--pill-bg);
+}
+
+@media (max-width: 480px) {
+  .skills-sphere-stage {
+    height: 300px;
+  }
+
+  .skill-sphere-node {
+    padding: 0.32rem 0.6rem;
+    gap: 5px;
+  }
+
+  .skill-sphere-icon {
+    font-size: 0.88rem;
+  }
+
+  .skill-sphere-label {
+    font-size: 0.7rem;
+  }
+
+  .skills-3d-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .about-grid {
     grid-template-columns: 1fr;
@@ -1441,7 +1755,6 @@ button {
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-sm);
   transition:
-    transform var(--transition-base),
     border-color var(--transition-base),
     box-shadow var(--transition-base),
     background-color var(--transition-base);
@@ -1449,6 +1762,7 @@ button {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  will-change: transform;
 }
 
 .project-card::before {
@@ -1464,14 +1778,28 @@ button {
   z-index: 1;
 }
 
+.project-card-glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
 .project-card:hover {
-  transform: translateY(-6px);
   border-color: var(--border-card-hover);
   box-shadow: var(--shadow-glow);
   background: var(--bg-card-hover);
 }
 
-.project-card:hover::before {
+.project-card:hover::before,
+.project-card:hover .project-card-glare {
   opacity: 1;
 }
 
@@ -1894,6 +2222,176 @@ button {
 .exp-shared-highlights {
   margin-top: var(--space-3);
   margin-bottom: var(--space-4);
+}
+
+/* 3D Interactive Architecture Folder */
+.arch-folder-wrap {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.arch-folder-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.42rem 0.85rem 0.42rem 0.55rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.arch-folder-trigger:hover,
+.arch-folder-trigger.open {
+  border-color: var(--border-card-hover);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.arch-folder-3d {
+  position: relative;
+  width: 28px;
+  height: 22px;
+  perspective: 240px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.arch-folder-back {
+  position: absolute;
+  inset: 2px 0 0 0;
+  border-radius: 4px;
+  background: var(--accent-mid);
+  opacity: 0.85;
+}
+
+.arch-folder-back::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 11px;
+  height: 4px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent-mid);
+}
+
+.arch-folder-sheet {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 12px;
+  bottom: 3px;
+  border-radius: 2px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-folder-sheet.sheet-1 {
+  transform: translateY(-2px) scale(0.92);
+  opacity: 0.75;
+}
+
+.arch-folder-sheet.sheet-2 {
+  transform: translateY(-1px) scale(0.96);
+  opacity: 0.88;
+}
+
+.arch-folder-sheet.sheet-3 {
+  transform: translateY(0);
+}
+
+.arch-folder-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--accent-gradient);
+  transform-origin: bottom center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.arch-folder-trigger:hover .arch-folder-front,
+.arch-folder-trigger.open .arch-folder-front {
+  transform: rotateX(-28deg) skewX(-4deg);
+}
+
+.arch-folder-trigger:hover .arch-folder-sheet.sheet-1,
+.arch-folder-trigger.open .arch-folder-sheet.sheet-1 {
+  transform: translateY(-7px) translateX(-2px) rotate(-6deg) scale(0.95);
+}
+
+.arch-folder-trigger:hover .arch-folder-sheet.sheet-2,
+.arch-folder-trigger.open .arch-folder-sheet.sheet-2 {
+  transform: translateY(-6px) scale(0.98);
+}
+
+.arch-folder-trigger:hover .arch-folder-sheet.sheet-3,
+.arch-folder-trigger.open .arch-folder-sheet.sheet-3 {
+  transform: translateY(-5px) translateX(2px) rotate(5deg);
+}
+
+.arch-folder-chevron {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: transform 220ms ease;
+}
+
+.arch-folder-trigger.open .arch-folder-chevron {
+  transform: rotate(180deg);
+}
+
+.arch-layers-grid {
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.arch-layers-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.arch-layer-card {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+  transform-style: preserve-3d;
+}
+
+.arch-layer-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-cyan);
+  margin-bottom: var(--space-2);
+}
+
+.arch-layer-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+@media (max-width: 720px) {
+  .arch-layers-inner {
+    grid-template-columns: 1fr;
+  }
 }
 
 .timeline-highlights {

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { FiCode, FiCpu, FiShield, FiTrendingUp } from "react-icons/fi";
 import { personalConfig, skillsConfig } from "@/config/config";
 import SectionHeading from "./SectionHeading";
 import FadeInUp from "./animations/FadeInUp";
+import Skills3DView from "./Skills3DView";
 
 const ENGINEERING_PILLARS = [
   {
@@ -67,11 +68,6 @@ function AnimatedStatValue({ value }: { value: string }) {
 export default function About() {
   const [activeCategory, setActiveCategory] = useState("All");
   const categories = ["All", ...skillsConfig.map((s) => s.category)];
-
-  const visibleSkills =
-    activeCategory === "All"
-      ? skillsConfig
-      : skillsConfig.filter((s) => s.category === activeCategory);
 
   const stats = personalConfig.stats ?? [
     { value: "3+", label: "Years Experience" },
@@ -166,36 +162,10 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="skills-grid">
-                <AnimatePresence mode="popLayout">
-                  {visibleSkills.map((category) => (
-                    <motion.div
-                      key={category.category}
-                      layout
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.25 }}
-                      className="skill-category"
-                    >
-                      <h4>{category.category}</h4>
-                      <div className="skill-items">
-                        {category.items.map((item, idx) => (
-                          <motion.span
-                            key={item}
-                            initial={{ opacity: 0, scale: 0.92 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: idx * 0.03, duration: 0.2 }}
-                            className="pill"
-                          >
-                            {item}
-                          </motion.span>
-                        ))}
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
+              <Skills3DView
+                skills={skillsConfig}
+                activeCategory={activeCategory}
+              />
             </div>
           </FadeInUp>
         </div>
