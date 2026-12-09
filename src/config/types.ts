@@ -33,10 +33,16 @@ export interface Project {
   repoUrl: string;
 }
 
+export interface ArchitectureLayer {
+  label: string;
+  items: string[];
+}
+
 export interface ExperienceProject {
   name: string;
   tag?: string;
   highlights: string[];
+  layers?: ArchitectureLayer[];
 }
 
 export interface Experience {

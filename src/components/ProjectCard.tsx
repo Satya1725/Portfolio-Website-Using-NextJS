@@ -1,7 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { useRef } from "react";
 import { FiGithub, FiArrowRight } from "react-icons/fi";
 import type { Project } from "@/config/types";
@@ -20,10 +26,35 @@ export default function ProjectCard({
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5.5, -5.5]), {
+    stiffness: 220,
+    damping: 22,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-5.5, 5.5]), {
+    stiffness: 220,
+    damping: 22,
+  });
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+
+    if (window.matchMedia("(hover: hover)").matches) {
+      mouseX.set(px - 0.5);
+      mouseY.set(py - 0.5);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
   };
 
   return (
@@ -36,10 +67,19 @@ export default function ProjectCard({
         delay: index * 0.12,
         ease: [0.22, 1, 0.36, 1],
       }}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 1050,
+        transformStyle: "preserve-3d",
+      }}
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="project-card"
       id={`project-card-${project.id}`}
     >
+      <div className="project-card-glare" aria-hidden="true" />
+
       <div className="project-card-image">
         <Image
           src={project.image}

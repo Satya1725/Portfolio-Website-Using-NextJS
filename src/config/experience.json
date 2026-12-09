@@ -14,6 +14,20 @@
           "Manage frontend data fetching and state with React Query and TypeScript.",
           "Work with MySQL, DynamoDB, Elasticsearch, AWS Lambda, and S3 for backend workflows and storage.",
           "Secure the platform with Microsoft single sign-on (SSO) and role-based access control."
+        ],
+        "layers": [
+          {
+            "label": "Frontend",
+            "items": ["Next.js", "TypeScript", "React Query"]
+          },
+          {
+            "label": "Data & Cloud",
+            "items": ["MySQL", "DynamoDB", "Elasticsearch", "AWS Lambda", "AWS S3"]
+          },
+          {
+            "label": "Security & QA",
+            "items": ["Microsoft SSO", "RBAC", "Jest", "RTL", "Cypress"]
+          }
         ]
       },
       {
@@ -23,6 +37,20 @@
           "Built GenAI capabilities using Retrieval-Augmented Generation (RAG) and multimodal AI inside a Micro Frontend control plane.",
           "Connected Python and FastAPI backend services with React.js frontend modules from API design through integration.",
           "Handled application deployments through ArgoCD."
+        ],
+        "layers": [
+          {
+            "label": "Frontend",
+            "items": ["React.js", "TypeScript", "Micro Frontends"]
+          },
+          {
+            "label": "Backend & AI",
+            "items": ["Python", "FastAPI", "RAG", "Multimodal AI"]
+          },
+          {
+            "label": "Delivery & QA",
+            "items": ["ArgoCD", "Jest", "Integration Tests"]
+          }
         ]
       },
       {
@@ -31,6 +59,20 @@
         "highlights": [
           "Built real-time Vue.js dashboards for an NVIDIA ACE and Unreal Engine 5 avatar system.",
           "Showed Kubernetes pod and cluster logs alongside live CPU and GPU metrics."
+        ],
+        "layers": [
+          {
+            "label": "Frontend",
+            "items": ["Vue.js", "TypeScript", "Live Dashboards"]
+          },
+          {
+            "label": "Telemetry",
+            "items": ["Kubernetes Logs", "CPU Metrics", "GPU Metrics"]
+          },
+          {
+            "label": "Backend & Engine",
+            "items": ["Python", "FastAPI", "NVIDIA ACE", "Unreal Engine 5"]
+          }
         ]
       }
     ],
